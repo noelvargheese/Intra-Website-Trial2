@@ -1,0 +1,268 @@
+=====================================
+GOOGLE SHEETS STRUCTURE SPECIFICATION
+For Konkan LNG Intranet Portal
+=====================================
+
+This guide provides exact column headers and data format for each sheet tab.
+Copy this to share with AI tools like Google Gemini for automated sheet creation.
+
+=====================================
+SHEET 1: ANNOUNCEMENTS
+=====================================
+
+Sheet ID: 0
+Tab Name: "Announcements"
+
+COLUMN HEADERS (Row 1):
+A | B | C | D
+Title | Date | Content | Link
+
+COLUMN SPECIFICATIONS:
+- Title (TEXT): Announcement headline (e.g., "New Holiday Announced")
+- Date (DATE): Publication date (e.g., "2026-06-22")
+- Content (TEXT): Announcement body/description
+- Link (URL): Reference link (optional, e.g., "https://...")
+
+SAMPLE DATA (Row 2+):
+Title: "New Medical Insurance Policy"
+Date: "2026-06-20"
+Content: "Please review the updated medical insurance policy effective from July 2026..."
+Link: "https://konkanlng.in/policies"
+
+---
+
+EXAMPLE DATA ROW:
+New Medical Insurance Policy | 2026-06-20 | Please review the updated medical... | https://konkanlng.in/policies
+Holiday Notification June 2026 | 2026-06-15 | The following holidays are announced... | https://konkanlng.in/holidays
+
+=====================================
+SHEET 2: EVENTS
+=====================================
+
+Sheet ID: 1660867060
+Tab Name: "Events"
+
+COLUMN HEADERS (Row 1):
+A | B | C | D | E
+Title | Day | Month | Time | Location
+
+COLUMN SPECIFICATIONS:
+- Title (TEXT): Event name (e.g., "Annual Sports Day")
+- Day (NUMBER): Day of month (1-31, e.g., "25")
+- Month (TEXT): Month abbreviation (e.g., "JUL", "AUG", "SEP")
+- Time (TEXT): Event time (e.g., "10:00 AM", "2:30 PM")
+- Location (TEXT): Where event happens (e.g., "Main Conference Hall")
+
+SAMPLE DATA (Row 2+):
+Title: "Annual Sports Day"
+Day: "25"
+Month: "JUL"
+Time: "9:00 AM"
+Location: "Sports Ground, Guhagar"
+
+---
+
+EXAMPLE DATA ROWS:
+Annual Sports Day | 25 | JUL | 9:00 AM | Sports Ground, Guhagar
+Independence Day Celebration | 15 | AUG | 10:00 AM | Main Conference Hall
+Quarterly Town Hall | 30 | JUN | 2:30 PM | Auditorium, Head Office
+
+=====================================
+SHEET 3: CIRCULARS
+=====================================
+
+Sheet ID: 157095093
+Tab Name: "Circulars"
+
+COLUMN HEADERS (Row 1):
+A | B | C | D | E
+Title | Date | Reference | Content | Link
+
+COLUMN SPECIFICATIONS:
+- Title (TEXT): Circular subject (e.g., "Office Timings Revised")
+- Date (DATE): Issue date (e.g., "2026-06-18")
+- Reference (TEXT): Official reference number (e.g., "HR/CIRCULAR/2026/001")
+- Content (TEXT): Circular details/instructions
+- Link (URL): PDF or document link
+
+SAMPLE DATA (Row 2+):
+Title: "Office Timings Revised"
+Date: "2026-06-18"
+Reference: "HR/CIRCULAR/2026/001"
+Content: "New office timings effective from July 1, 2026: 9:00 AM to 6:00 PM. Lunch break: 1:00 PM to 2:00 PM."
+Link: "https://konkanlng.in/files/circular-2026-001.pdf"
+
+---
+
+EXAMPLE DATA ROWS:
+Office Timings Revised | 2026-06-18 | HR/CIRCULAR/2026/001 | New office timings effective from July 1... | https://konkanlng.in/files/circular-001.pdf
+Leave Policy Update | 2026-06-15 | HR/CIRCULAR/2026/002 | Updated leave policy for permanent staff... | https://konkanlng.in/files/circular-002.pdf
+
+=====================================
+SHEET 4: LINKS
+=====================================
+
+Sheet ID: 206301956
+Tab Name: "Links"
+
+COLUMN HEADERS (Row 1):
+A | B | C | D
+Name | URL | Section | side
+
+COLUMN SPECIFICATIONS:
+- Name (TEXT): Link display name (e.g., "Company Website", "Webmail")
+- URL (URL): Full website/application URL
+- Section (TEXT): Footer section grouping (e.g., "Offices", "Employee Section", "About Us", "Others Links")
+- side (TEXT): Navigation placement - MUST be exactly one of: "left", "right", "footer"
+
+SAMPLE DATA - LEFT SIDEBAR LINKS (Row 2+):
+Name: "Company Website"
+URL: "https://konkanlng.in/"
+Section: "Offices"
+side: "left"
+
+---
+
+SAMPLE DATA - RIGHT SIDEBAR LINKS:
+Name: "Webmail"
+URL: "https://email.konkanlng.in/owa/auth/logon.aspx"
+Section: "Employee Section"
+side: "right"
+
+---
+
+SAMPLE DATA - FOOTER LINKS:
+Name: "Site Map"
+URL: "https://konkanlng.in/sitemap"
+Section: "About Us"
+side: "footer"
+
+---
+
+COMPLETE EXAMPLE DATA ROWS (LEFT SIDEBAR):
+Company Website | https://konkanlng.in/ | Offices | left
+HR ONE | http://172.16.10.10/KLPL | Offices | left
+VMS | https://172.16.11.6:8083/ | Offices | left
+Asset Portal | https://konkanlng.brightcodeapp.com/login/ | Offices | left
+
+COMPLETE EXAMPLE DATA ROWS (RIGHT SIDEBAR):
+Webmail | https://email.konkanlng.in/owa/auth/logon.aspx | Employee Section | right
+BWS | http://172.16.11.6:8080/login.aspx | Employee Section | right
+FMS | http://172.16.11.6:8081/login.aspx | Employee Section | right
+Downloads | https://konkanlng.in/downloads | Employee Section | right
+
+COMPLETE EXAMPLE DATA ROWS (FOOTER):
+MoPNG | https://mopng.gov.in | Others Links | footer
+GAIL | https://www.gail.co.in | Others Links | footer
+CSR | https://www.csr.gov.in | Others Links | footer
+Site Map | https://konkanlng.in/sitemap | About Us | footer
+Terms of Use | https://konkanlng.in/terms | About Us | footer
+Privacy Policy | https://konkanlng.in/privacy | About Us | footer
+Disclaimer | https://konkanlng.in/disclaimer | About Us | footer
+
+=====================================
+INSTRUCTIONS FOR GOOGLE GEMINI
+=====================================
+
+To create these sheets automatically, provide Gemini with:
+
+"Create 4 sheets in Google Sheets with the following structure:
+
+SHEET 1: Announcements (ID: 0)
+Headers: Title, Date, Content, Link
+Sample row: New Medical Insurance Policy | 2026-06-20 | Please review... | https://konkanlng.in/policies
+
+SHEET 2: Events (ID: 1660867060)
+Headers: Title, Day, Month, Time, Location
+Sample row: Annual Sports Day | 25 | JUL | 9:00 AM | Sports Ground, Guhagar
+
+SHEET 3: Circulars (ID: 157095093)
+Headers: Title, Date, Reference, Content, Link
+Sample row: Office Timings Revised | 2026-06-18 | HR/CIRCULAR/2026/001 | New office timings... | https://konkanlng.in/files/circular-001.pdf
+
+SHEET 4: Links (ID: 206301956)
+Headers: Name, URL, Section, side
+Important: 'side' column must contain ONLY: 'left', 'right', or 'footer'
+Sample rows:
+- Company Website | https://konkanlng.in/ | Offices | left
+- Webmail | https://email.konkanlng.in/owa/auth/logon.aspx | Employee Section | right
+- Site Map | https://konkanlng.in/sitemap | About Us | footer"
+
+=====================================
+DATA VALIDATION RULES
+=====================================
+
+ANNOUNCEMENTS SHEET:
+✓ Title: Required, text only
+✓ Date: Required, format YYYY-MM-DD
+✓ Content: Required, can be long text
+✓ Link: Optional, must be valid URL
+
+EVENTS SHEET:
+✓ Title: Required, text only
+✓ Day: Required, number 1-31
+✓ Month: Required, 3-letter abbreviation (JAN, FEB, MAR, APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC)
+✓ Time: Required, format like "9:00 AM" or "14:30"
+✓ Location: Required, text only
+
+CIRCULARS SHEET:
+✓ Title: Required, text only
+✓ Date: Required, format YYYY-MM-DD
+✓ Reference: Required, official reference number
+✓ Content: Required, can be long text
+✓ Link: Optional, must be valid URL to PDF or document
+
+LINKS SHEET:
+✓ Name: Required, display text
+✓ URL: Required, full URL starting with http:// or https://
+✓ Section: Required, text for footer grouping
+✓ side: Required, EXACTLY ONE of: "left", "right", "footer" (lowercase, no spaces)
+
+=====================================
+COMMON MISTAKES TO AVOID
+=====================================
+
+❌ WRONG: side value is "Left" or "LEFT" 
+✓ CORRECT: side value is "left" (lowercase)
+
+❌ WRONG: Date format is "06/22/2026"
+✓ CORRECT: Date format is "2026-06-22" (YYYY-MM-DD)
+
+❌ WRONG: Month is "July" or "7"
+✓ CORRECT: Month is "JUL" (3-letter uppercase)
+
+❌ WRONG: URL is "konkanlng.in"
+✓ CORRECT: URL is "https://konkanlng.in/" (full URL with https://)
+
+❌ WRONG: Multiple values in side (e.g., "left, footer")
+✓ CORRECT: side has only one value (left OR right OR footer)
+
+=====================================
+SHEET PERMISSIONS & SHARING
+=====================================
+
+Important for Apps Script to work:
+
+1. Make sure the Google Sheet is editable by the account running Apps Script
+2. Share the sheet with your Google Apps Script account
+3. Do NOT restrict columns or rows - Apps Script needs full read access
+4. Do NOT hide rows or columns - Apps Script reads all data
+
+=====================================
+TESTING THE SETUP
+=====================================
+
+After creating sheets, test by:
+
+1. Add 1-2 sample rows to each sheet
+2. Visit: https://script.google.com/macros/s/AKfycbwaUGYoRjHtIk2ykfZZ0LZBCNXd5SoYAUkdFQC_JDBG_xJShc5KdblV-qmUMCUYNWzR/exec?type=announcements
+3. You should see JSON output with your announcement data
+4. Repeat for: type=events, type=circulars, type=links&side=left
+
+If you see empty arrays [], check:
+- Sheet tab names match exactly
+- Headers are in Row 1
+- Data starts from Row 2
+- All columns have headers
+
+=====================================

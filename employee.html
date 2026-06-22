@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Employee Portal - India</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="data-manager.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="gov-emblem">🇮🇳</div>
+            <h1>भारत सरकार - Government of India</h1>
+            <h2>Employee Services Portal</h2>
+            <p class="tagline">सभी सरकारी कर्मचारियों के लिए एकीकृत सेवा केंद्र | Integrated Services Hub for Government Employees</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar left-sidebar">
+            <nav class="nav-buttons" id="left-nav-buttons">
+                <!-- Links loaded dynamically from DataManager -->
+            </nav>
+        </aside>
+
+        <!-- Center Content Area -->
+        <main class="content-area">
+            <!-- Recent Events Section -->
+            <section class="content-section recent-events">
+                <div class="section-header">
+                    <h2>📅 आने वाले कार्यक्रम | Upcoming Events</h2>
+                </div>
+                <div class="section-content" id="events-container">
+                    <!-- Content loaded dynamically from localStorage -->
+                </div>
+            </section>
+
+            <!-- Announcements Section -->
+            <section class="content-section announcements">
+                <div class="section-header">
+                    <h2>📢 आधिकारिक घोषणाएं | Official Announcements</h2>
+                </div>
+                <div class="section-content" id="announcements-container">
+                    <!-- Content loaded dynamically from localStorage -->
+                </div>
+            </section>
+
+            <!-- Circulars Section -->
+            <section class="content-section circulars">
+                <div class="section-header">
+                    <h2>📋 आदेश और परिपत्र | Orders & Circulars</h2>
+                </div>
+                <div class="section-content" id="circulars-container">
+                    <!-- Content loaded dynamically from localStorage -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar Navigation -->
+        <aside class="sidebar right-sidebar">
+            <nav class="nav-buttons" id="right-nav-buttons">
+                <!-- Links loaded dynamically from DataManager -->
+            </nav>
+        </aside>
+    </div>
+
+    <!-- Footer Section with Links -->
+    <footer class="footer">
+        <div class="footer-content">
+            <!-- Links loaded dynamically from Google Sheet -->
+        </div>
+        <div class="disclaimer">
+            <p><strong>अस्वीकरण | Disclaimer:</strong> यह पोर्टल केवल भारत सरकार के अधिकृत कर्मचारियों के लिए है। अनधिकृत पहुंच निषिद्ध है। सभी गतिविधियों की निगरानी सुरक्षा उद्देश्यों के लिए की जाती है। इस पोर्टल तक पहुंचकर, आप सभी सरकारी नीतियों और दिशानिर्देशों का पालन करने के लिए सहमत हैं। | This portal is exclusively for authorized Government of India employees. Unauthorized access is strictly prohibited. All activities are monitored for security purposes. By accessing this portal, you agree to comply with all Government policies and guidelines.</p>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 भारत सरकार | Government of India. सर्वाधिकार सुरक्षित | All rights reserved. | Last Updated: June 22, 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize default sidebar links if not already set
+        function initializeSidebarLinks() {
+            const defaultLeftLinks = [
+                { icon: '🚂', label: 'Railways', url: 'https://www.indianrailways.gov.in' },
+                { icon: '🏦', label: 'SBI Bank', url: 'https://www.sbi.co.in' },
+                { icon: '🎓', label: 'Education', url: 'https://www.iitk.ac.in' },
+                { icon: '🏥', label: 'Health', url: 'https://cghealth.nic.in' }
+            ];
+
+            const defaultRightLinks = [
+                { icon: '📊', label: 'Statistics', url: 'https://www.nso.gov.in' },
+                { icon: '📮', label: 'Posts', url: 'https://indianpost.gov.in' },
+                { icon: '💻', label: 'IT Ministry', url: 'https://meity.gov.in' },
+                { icon: '💼', label: 'RTGS', url: 'https://cghealth.nic.in' }
+            ];
+
+            if (!DataManager.getSidebarLinks('left')) {
+                DataManager.setSidebarLinks('left', defaultLeftLinks);
+            }
+            if (!DataManager.getSidebarLinks('right')) {
+                DataManager.setSidebarLinks('right', defaultRightLinks);
+            }
+        }
+
+        function renderSidebarLinks(side) {
+            const containerId = `${side}-nav-buttons`;
+            const container = document.getElementById(containerId);
+            const links = DataManager.getSidebarLinks(side);
+
+            container.innerHTML = links.map(link => `
+                <button class="nav-btn" onclick="window.open('${link.url}', '_blank')" title="${link.label}">
+                    <span class="nav-circle">${link.icon}</span>
+                    <span>${link.label}</span>
+                </button>
+            `).join('');
+        }
+
+        // Load content when page loads
+        window.addEventListener('load', function() {
+            initializeSidebarLinks();
+            renderSidebarLinks('left');
+            renderSidebarLinks('right');
+            loadEmployeeContent();
+        });
+
+        function loadEmployeeContent() {
+            // Load announcements
+            const announcements = DataManager.getAnnouncements();
+            const announcementsHtml = announcements.map(item => `
+                <div class="announcement-item">
+                    <h3>${item.title}</h3>
+                    <p class="date">Posted on: ${item.date}</p>
+                    <p>${item.content}</p>
+                </div>
+            `).join('');
+            document.getElementById('announcements-container').innerHTML = announcementsHtml || '<p style="color: #999;">No announcements at this time.</p>';
+
+            // Load circulars
+            const circulars = DataManager.getCirculars();
+            const circularsHtml = circulars.map(item => `
+                <div class="circular-item">
+                    <h3>${item.title}</h3>
+                    <p class="date">Issued: ${item.date} | ${item.reference}</p>
+                    <p>${item.content}</p>
+                    <a href="${item.link}" class="read-more" target="_blank">Read More →</a>
+                </div>
+            `).join('');
+            document.getElementById('circulars-container').innerHTML = circularsHtml || '<p style="color: #999;">No circulars at this time.</p>';
+
+            // Load events
+            const events = DataManager.getEvents();
+            const eventsHtml = events.map(item => `
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="day">${item.day}</span>
+                        <span class="month">${item.month}</span>
+                    </div>
+                    <div class="event-details">
+                        <h3>${item.title}</h3>
+                        <p class="time">${item.time}</p>
+                        <p class="location">${item.location}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('events-container').innerHTML = eventsHtml || '<p style="color: #999;">No upcoming events at this time.</p>';
+        }
+
+        // Reload content every 5 seconds to check for updates from editor
+        setInterval(loadEmployeeContent, 5000);
+    </script>
+</body>
+</html>

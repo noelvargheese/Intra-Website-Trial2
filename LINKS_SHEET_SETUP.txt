@@ -1,0 +1,68 @@
+=====================================
+GOOGLE SHEET LINKS TAB SETUP GUIDE
+=====================================
+
+Your "Links" sheet tab in Google Sheet should have the following structure:
+
+COLUMNS (Row 1 - Headers):
+1. Name          - Link display name
+2. URL           - Full URL of the link
+3. Section       - Category for footer grouping (e.g., "Offices", "Others Links", "About Us", "Employee Section")
+4. side          - Navigation placement: "left", "right", or "footer"
+
+=====================================
+EXAMPLE DATA FOR YOUR KONKAN LINKS:
+=====================================
+
+NAME                    | URL                                                      | SECTION              | side
+COMPANY WEBSITE         | https://konkanlng.in/                                   | Offices              | left
+WEBMAIL                 | https://email.konkanlng.in/owa/auth/logon.aspx...      | Employee Section     | right
+HR ONE                  | http://172.16.10.10/KLPL                               | Offices              | left
+BWS                     | http://172.16.11.6:8080/login.aspx                     | Employee Section     | right
+FMS                     | http://172.16.11.6:8081/login.aspx                     | Employee Section     | right
+VMS                     | https://172.16.11.6:8083/                             | Offices              | left
+ASSET PORTAL            | https://konkanlng.brightcodeapp.com/login/             | Offices              | left
+WEATHER                 | https://mmweather.net/perl/current-site.pl?siteid=1107 | Others Links         | footer
+PLANNING                | https://docs.google.com/spreadsheets/d/1tLA0b8...      | Others Links         | footer
+MoPNG                   | https://mopng.gov.in                                   | Others Links         | footer
+GAIL                    | https://www.gail.co.in                                 | Others Links         | footer
+Grievance Portal        | https://grievance.portal.gov.in                        | Others Links         | footer
+CSR                     | https://www.csr.gov.in                                 | Others Links         | footer
+Site Map                | https://konkanlng.in/sitemap                           | About Us             | footer
+Terms of Use            | https://konkanlng.in/terms                             | About Us             | footer
+Privacy Policy          | https://konkanlng.in/privacy                           | About Us             | footer
+Disclaimer              | https://konkanlng.in/disclaimer                        | About Us             | footer
+Hyperlinking Policy     | https://konkanlng.in/hyperlinking                      | About Us             | footer
+Vigilance               | https://konkanlng.in/vigilance                         | About Us             | footer
+Downloads               | https://konkanlng.in/downloads                         | Employee Section     | footer
+
+=====================================
+HOW IT WORKS:
+=====================================
+
+1. LEFT SIDEBAR: Links where side="left" will appear in the left navigation panel
+2. RIGHT SIDEBAR: Links where side="right" will appear in the right navigation panel
+3. FOOTER: Links where side="footer" will be grouped by "Section" and displayed in the footer
+
+The website will automatically:
+- Load links based on the "side" parameter
+- Group footer links by their "Section" 
+- Display them as interactive buttons/links
+
+=====================================
+SETUP STEPS:
+=====================================
+
+1. Go to your Google Sheet "Konkan LNG Limited" 
+2. Click on the "Links" tab
+3. Add the headers in Row 1 (if not present):
+   A1: Name
+   B1: URL
+   C1: Section
+   D1: side
+
+4. Add the link data starting from Row 2 (following the example data above)
+
+5. The website will automatically pull and display these links!
+
+=====================================

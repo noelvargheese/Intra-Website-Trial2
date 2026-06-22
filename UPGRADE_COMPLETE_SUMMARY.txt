@@ -1,0 +1,122 @@
+=====================================
+INTRA WEBSITE UPGRADE - COMPLETE SUMMARY
+=====================================
+
+✅ COMPLETED TASKS:
+
+1. ✅ Google Sheet Tabs Created:
+   - Announcements
+   - Events  
+   - Circulars
+   - Links
+
+2. ✅ Google Apps Script Web App Deployed
+   - Deployment ID: AKfycbwaUGYoRjHtIk2ykfZZ0LZBCNXd5SoYAUkdFQC_JDBG_xJShc5KdblV-qmUMCUYNWzR
+   - Web App URL: https://script.google.com/macros/s/AKfycbwaUGYoRjHtIk2ykfZZ0LZBCNXd5SoYAUkdFQC_JDBG_xJShc5KdblV-qmUMCUYNWzR/exec
+   - Version 1 (Updated: Jun 22, 2026)
+   - Now reads from Google Sheet tabs and returns JSON data
+
+3. ✅ data-manager.js Updated
+   - Apps Script deployment URL configured
+   - API_URL now points to your deployed web app
+
+4. ✅ editor-login.js Updated
+   - Admin password set to: 12345678
+
+5. ✅ script.js Enhanced
+   - Added loadSidebarLinks() - loads links from Google Sheet left/right sides
+   - Added loadFooterLinks() - loads footer links grouped by section
+   - New functions to render links dynamically
+
+6. ✅ employee.html Updated
+   - Footer now loads links dynamically from Google Sheet
+   - Simplified footer-content to be populated by script
+
+=====================================
+📋 REMAINING TASK - SET UP LINKS IN GOOGLE SHEET:
+=====================================
+
+You need to populate your Google Sheet "Links" tab with the company URLs:
+
+SHEET STRUCTURE (Column Headers):
+- Name: Link display name
+- URL: Full website URL
+- Section: Category for footer (e.g., "Offices", "Others Links", "About Us", "Employee Section")
+- side: "left" | "right" | "footer"
+
+EXAMPLE ENTRIES:
+Company Website          https://konkanlng.in/                    Offices          left
+HR ONE                   http://172.16.10.10/KLPL                 Offices          left
+Webmail                  https://email.konkanlng.in/...           Employee Section  right
+Site Map                 https://konkanlng.in/sitemap             About Us         footer
+Privacy Policy           https://konkanlng.in/privacy             About Us         footer
+
+See LINKS_SHEET_SETUP.txt for detailed setup instructions.
+
+=====================================
+🔧 HOW THE SYSTEM WORKS NOW:
+=====================================
+
+1. Website loads script.js and data-manager.js
+2. script.js calls loadSidebarLinks('left') and loadSidebarLinks('right')
+3. data-manager.js makes API call to your Apps Script:
+   - URL: https://script.google.com/macros/s/.../exec?type=links&side=left
+4. Apps Script reads the Links sheet from your Google Sheet
+5. Filters rows by 'side' value ('left', 'right', or 'footer')
+6. Returns JSON array with Name, URL, Section, side
+7. script.js renders the links dynamically
+
+=====================================
+✨ DYNAMIC CONTENT AREAS:
+=====================================
+
+LEFT SIDEBAR:   Links where side="left"
+RIGHT SIDEBAR:  Links where side="right"  
+FOOTER:         Links where side="footer" (grouped by Section)
+                - Offices
+                - Others Links
+                - About Us
+                - Employee Section
+
+=====================================
+📝 FINAL CHECKLIST:
+=====================================
+
+Before your intranet goes live:
+
+☐ Set up the Links sheet with your company URLs
+  └─ Headers: Name, URL, Section, side
+  └─ Add at least left sidebar, right sidebar, and footer links
+  └─ Save Google Sheet
+
+☐ Test the website:
+  └─ Open employee.html in browser
+  └─ Check that sidebar links load correctly
+  └─ Check that footer is populated with links
+  └─ Test links open correct URLs
+
+☐ Update other sheet tabs:
+  └─ Add sample data to Announcements
+  └─ Add sample data to Events
+  └─ Add sample data to Circulars
+
+☐ Test admin editor:
+  └─ Open editor.html
+  └─ Enter password: 12345678
+  └─ Add content to each section
+  └─ Verify changes appear on main portal
+
+☐ Deploy to GitHub Pages (Step 5 of upgrade template)
+
+=====================================
+🎯 NEXT STEPS:
+=====================================
+
+1. Go to your Google Sheet and populate the Links tab
+2. Refresh your website to see links load dynamically
+3. Add content to other tabs for testing
+4. Deploy to GitHub Pages when ready
+
+Your intra website is now fully functional! 🚀
+
+=====================================
